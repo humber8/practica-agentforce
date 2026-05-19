@@ -1,0 +1,699 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <assignments>
+        <description>Update reservation dates.</description>
+        <name>Update_Dates_1</name>
+        <label>Update Dates 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Loop_through_Reservations.Check_in_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_Ago</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_Reservations.Check_out_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Two_Days_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Reservation_Record_1</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update reservation dates.</description>
+        <name>Update_Dates_2</name>
+        <label>Update Dates 2</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Loop_through_Reservations.Check_in_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Two_Days_Ago</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_Reservations.Check_out_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Four_Days_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Reservation_Record_2</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update reservation dates.</description>
+        <name>Update_Dates_3</name>
+        <label>Update Dates 3</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Loop_through_Reservations.Check_in_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_Ago</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Loop_through_Reservations.Check_out_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Four_Days_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Reservation_Record_3</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update session dates and times.</description>
+        <name>Update_Session_1</name>
+        <label>Update Session 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Start_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value/>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_1</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update session dates and times.</description>
+        <name>Update_Session_2</name>
+        <label>Update Session 2</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Start_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value/>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_2</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update session dates and times.</description>
+        <name>Update_Session_3</name>
+        <label>Update Session 3</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Start_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value/>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_3</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update session dates and times.</description>
+        <name>Update_Session_4</name>
+        <label>Update Session 4</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Start_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value/>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_4</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update session dates and times.</description>
+        <name>Update_Session_5</name>
+        <label>Update Session 5</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Two_Days_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Start_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value/>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_5</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Update session dates and times.</description>
+        <name>Update_Session_6</name>
+        <label>Update Session 6</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Three_Days_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Start_Time__c</assignToReference>
+            <operator>Assign</operator>
+            <value/>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_6</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Session_7</name>
+        <label>Update Session 7</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Update_Session_Records.Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>One_Day_From_Now</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Session_Record_7</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Update reservation records.</description>
+        <name>Update_Reservations</name>
+        <label>Update Reservations</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Loop_through_Reservations</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>R_00000001</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_through_Reservations.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>R-00000001</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Dates_1</targetReference>
+            </connector>
+            <label>R-00000001</label>
+        </rules>
+        <rules>
+            <name>R_00000016</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_through_Reservations.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>R-00000016</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Dates_2</targetReference>
+            </connector>
+            <label>R-00000016</label>
+        </rules>
+        <rules>
+            <name>R_00000017</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Loop_through_Reservations.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>R-00000017</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Dates_3</targetReference>
+            </connector>
+            <label>R-00000017</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Update session records.</description>
+        <name>Update_Session</name>
+        <label>Update Session</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Update_Session_Records</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>S_00005810</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00005810</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_1</targetReference>
+            </connector>
+            <label>S-00005810</label>
+        </rules>
+        <rules>
+            <name>S_00010765</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00010765</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_2</targetReference>
+            </connector>
+            <label>S-00010765</label>
+        </rules>
+        <rules>
+            <name>S_00010964</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00010964</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_3</targetReference>
+            </connector>
+            <label>S-00010964</label>
+        </rules>
+        <rules>
+            <name>S_00010965</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00010965</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_4</targetReference>
+            </connector>
+            <label>S-00010965</label>
+        </rules>
+        <rules>
+            <name>S_00006092</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00006092</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_5</targetReference>
+            </connector>
+            <label>S-00006092</label>
+        </rules>
+        <rules>
+            <name>S_00005453</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00005453</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_6</targetReference>
+            </connector>
+            <label>S-00005453</label>
+        </rules>
+        <rules>
+            <name>S_00007736</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Update_Session_Records.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>S-00007736</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Session_7</targetReference>
+            </connector>
+            <label>S-00007736</label>
+        </rules>
+    </decisions>
+    <description>This flow adjusts the dates of some reservations and experience sessions.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>The date four days from now.</description>
+        <name>Four_Days_From_Now</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 4</expression>
+    </formulas>
+    <formulas>
+        <description>The date yesterday.</description>
+        <name>One_Day_Ago</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() - 1</expression>
+    </formulas>
+    <formulas>
+        <description>The date tomorrow.</description>
+        <name>One_Day_From_Now</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 1</expression>
+    </formulas>
+    <formulas>
+        <description>The date three days from now.</description>
+        <name>Three_Days_From_Now</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 3</expression>
+    </formulas>
+    <formulas>
+        <description>The date two days ago.</description>
+        <name>Two_Days_Ago</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() - 2</expression>
+    </formulas>
+    <formulas>
+        <description>The date two days from now.</description>
+        <name>Two_Days_From_Now</name>
+        <dataType>Date</dataType>
+        <expression>TODAY() + 2</expression>
+    </formulas>
+    <interviewLabel>Update Dates for Trick or Trailhead {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Dates for Trick or Trailhead</label>
+    <loops>
+        <description>Loop through the reservation records.</description>
+        <name>Loop_through_Reservations</name>
+        <label>Loop through Reservations</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Grab_Reservation_Records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Update_Reservations</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Grab_Session_Records</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <loops>
+        <description>Update session records.</description>
+        <name>Update_Session_Records</name>
+        <label>Update Session Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <collectionReference>Grab_Session_Records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Update_Session</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Grab reservation records to update.</description>
+        <name>Grab_Reservation_Records</name>
+        <label>Grab Reservation Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Loop_through_Reservations</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>R-00000001</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>R-00000016</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>R-00000017</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Reservation__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Grab session records to update.</description>
+        <name>Grab_Session_Records</name>
+        <label>Grab Session Records</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00010965</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00005810</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00010765</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00010964</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00006092</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00005453</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>S-00007736</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Session__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update reservation record.</description>
+        <name>Update_Reservation_Record_1</name>
+        <label>Update Reservation Record 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Loop_through_Reservations</targetReference>
+        </connector>
+        <inputReference>Loop_through_Reservations</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update reservation record.</description>
+        <name>Update_Reservation_Record_2</name>
+        <label>Update Reservation Record 2</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Loop_through_Reservations</targetReference>
+        </connector>
+        <inputReference>Loop_through_Reservations</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update reservation record.</description>
+        <name>Update_Reservation_Record_3</name>
+        <label>Update Reservation Record 3</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Loop_through_Reservations</targetReference>
+        </connector>
+        <inputReference>Loop_through_Reservations</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update session record.</description>
+        <name>Update_Session_Record_1</name>
+        <label>Update Session Record 1</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update session record.</description>
+        <name>Update_Session_Record_2</name>
+        <label>Update Session Record 2</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update session record.</description>
+        <name>Update_Session_Record_3</name>
+        <label>Update Session Record 3</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update session record.</description>
+        <name>Update_Session_Record_4</name>
+        <label>Update Session Record 4</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update session record.</description>
+        <name>Update_Session_Record_5</name>
+        <label>Update Session Record 5</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update session record.</description>
+        <name>Update_Session_Record_6</name>
+        <label>Update Session Record 6</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Session_Record_7</name>
+        <label>Update Session Record 7</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Session_Records</targetReference>
+        </connector>
+        <inputReference>Update_Session_Records</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Grab_Reservation_Records</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>

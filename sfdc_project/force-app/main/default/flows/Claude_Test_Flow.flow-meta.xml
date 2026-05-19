@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Llamar_a_Claude</name>
+        <label>Llamar a Claude</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <actionName>ClaudeInvocableService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Respuesta_de_Claude</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>prompt</name>
+            <value>
+                <elementReference>Input_Prompt</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>ClaudeInvocableService</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <description>Screen Flow visual para probar la conexión con Claude AI.</description>
+    <environments>Default</environments>
+    <interviewLabel>Claude Test Flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Claude Test Flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <screens>
+        <name>Preguntar_a_Claude</name>
+        <label>Preguntar a Claude</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Llamar_a_Claude</targetReference>
+        </connector>
+        <fields>
+            <name>Input_Prompt</name>
+            <dataType>String</dataType>
+            <fieldText>Escribe tu pregunta para Claude</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Respuesta_de_Claude</name>
+        <label>Respuesta de Claude</label>
+        <locationX>176</locationX>
+        <locationY>350</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <fields>
+            <name>Display_Response</name>
+            <fieldText>&lt;p&gt;&lt;strong&gt;Respuesta de Claude:&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;{!Llamar_a_Claude.response}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Preguntar_a_Claude</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+</Flow>
