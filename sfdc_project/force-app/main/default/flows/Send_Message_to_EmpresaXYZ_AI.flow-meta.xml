@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>Agentforce Action: Sends a user message to the EmpresaXYZ external AI asynchronously using the Callback (Webhook) pattern. The flow dispatches the message and returns immediately without blocking the agent conversation.</description>
+    <environments>Default</environments>
+    <interviewLabel>Send Message to EmpresaXYZ AI {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Send Message to EmpresaXYZ AI</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <runInMode>SystemModeWithSharing</runInMode>
+
+    <!-- STEP 1: Call EmpresaXYZOutboundService @InvocableMethod.
+         sessionId and userMessage are passed as flat inputParameters.
+         Internally the Apex class uses @future(callout=true) so the
+         HTTP request is async — the Flow does NOT block.             -->
+    <actionCalls>
+        <description>Invoke the EmpresaXYZ Apex service. Internally uses @future(callout=true) so the HTTP request to the external AI is asynchronous — the Flow completes without waiting for the AI response.</description>
+        <name>Send_to_EmpresaXYZ_AI</name>
+        <label>Send to EmpresaXYZ AI</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <actionName>EmpresaXYZOutboundService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Assign_Confirmation</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>sessionId</name>
+            <value>
+                <elementReference>sessionId</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>messageText</name>
+            <value>
+                <elementReference>userMessage</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>EmpresaXYZOutboundService</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+
+    <!-- STEP 2: Set confirmation output for the Agentforce agent -->
+    <assignments>
+        <description>Set the output confirmation message that Agentforce will present to the user while waiting for the AI callback.</description>
+        <name>Assign_Confirmation</name>
+        <label>Assign Confirmation Message</label>
+        <locationX>176</locationX>
+        <locationY>242</locationY>
+        <assignmentItems>
+            <assignToReference>confirmationMessage</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Tu consulta fue enviada a EmpresaXYZ AI. Te responderemos en breve por este mismo canal.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_to_EmpresaXYZ_AI</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+
+    <!-- INPUT variables — provided by Agentforce at runtime -->
+    <variables>
+        <description>The Messaging Session Id of the active WhatsApp/MIAW conversation. Used by EmpresaXYZ AI to route the callback back to the correct session.</description>
+        <name>sessionId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>The message text from the user to be processed by the external EmpresaXYZ AI.</description>
+        <name>userMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+
+    <!-- OUTPUT variable — returned to the Agentforce agent -->
+    <variables>
+        <description>Confirmation message shown to the user confirming their request was dispatched to the AI for async processing.</description>
+        <name>confirmationMessage</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>
