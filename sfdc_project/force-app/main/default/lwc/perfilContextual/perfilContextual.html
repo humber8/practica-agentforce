@@ -1,0 +1,52 @@
+<template>
+    <lightning-card title="Perfil Contextual" icon-name="standard:contact">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Cargando" size="small"></lightning-spinner>
+            </template>
+
+            <template if:true={hasError}>
+                <div class="slds-text-color_error">{errorMessage}</div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:false={hasError}>
+                    <ul class="slds-list_vertical slds-has-dividers_top-space">
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Industria</p>
+                            <p>{industry}</p>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Tipo</p>
+                            <p>{type}</p>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Teléfono</p>
+                            <lightning-formatted-phone value={phone}></lightning-formatted-phone>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Sitio Web</p>
+                            <lightning-formatted-url value={website} target="_blank"></lightning-formatted-url>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Rating</p>
+                            <p>{rating}</p>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Ingresos Anuales</p>
+                            <lightning-formatted-number value={annualRevenue} format-style="currency"></lightning-formatted-number>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">N° de Empleados</p>
+                            <lightning-formatted-number value={numberOfEmployees}></lightning-formatted-number>
+                        </li>
+                        <li class="slds-item slds-p-vertical_x-small">
+                            <p class="slds-text-title slds-text-color_weak">Propietario</p>
+                            <p>{ownerName}</p>
+                        </li>
+                    </ul>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>
